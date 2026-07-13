@@ -1,0 +1,15 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "datatable@2.0.2",
+      "destination": "wwwroot/lib/datatable/"
+    },
+    {
+      "provider": "filesystem",
+      "library": "wwwroot/",
+      "destination": "wwwroot/lib/wwwroot/"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+﻿@using QM.Core.Models
+@using QM.Menu1.Models.VMs
+@model HomeVm
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Redqr/_RedqrLayout.cshtml";
+}
+
+  <!--Favorites start-->
+  <!--
+<section class="space-y-4">
+    <div class="flex items-center justify-between px-1">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Popular Favorites</h2>
+        <a class="text-sm font-medium text-primary hover:text-red-700 flex items-center gap-1" href="#">
+            See All <span class="material-icons text-sm">arrow_forward</span>
+        </a>
+    </div>
+    <div class="flex flex-nowrap overflow-x-auto gap-4 pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div class="flex-none w-[85%] sm:w-[400px] lg:w-1/3 group relative rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img alt="Double Cheese Burger with fries" class="w-full h-64 sm:h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Double Cheese Burger with fries" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF9oIBCiBf6xbXqd3MsZKR_GTdEx3zMlXdcM4vqzymAKOsVtjPtJzk2dmzcTfltagnNob2sy0rK3FWz7pkN04-ZGoE9y-6hAisyBH7f6B4nXBG7grrJ_ua5uqEnf5iyL0oaK491j4ZzkVLZ2e5e0Rsw8oVCv37NFSGMwAMihdqYFA0PnyYNKWrYQwQOMmRRnM2fNd7P4uUA_2wT3Rej76SKatcSI_-0Gq4Idq0LnMUQ5vZTxtX-Szk7Ea3tHtEYI7bURaEZOlLfVu-" />
+            <div class="absolute bottom-0 left-0 right-0 p-5 z-20 text-white">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="inline-block px-2 py-1 mb-2 text-xs font-bold bg-primary text-white rounded">Hot Deal</span>
+                        <h3 class="text-xl font-bold mb-1">Double Smash Burger</h3>
+                        <p class="text-gray-300 text-sm line-clamp-1">Double patty, cheddar, secret sauce.</p>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-lg text-sm font-bold text-primary">$12.99</span>
+                        <button class="mt-2 bg-white text-primary p-2 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                            <span class="material-icons text-sm block">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex-none w-[85%] sm:w-[400px] lg:w-1/3 group relative rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img alt="Fresh Pepperoni Pizza Slice" class="w-full h-64 sm:h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Fresh Pepperoni Pizza Slice" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrW5MsaT9ULkWfPltEIdCVfWd9KhXFiFve3iIFnCdmhTrk4zbl18LJpOvz1LeU0chT0Vl0ruYkjrO71FsL7iVEC4Ox7H14G3GM9w5ReL00H5iF1KNy3dQRNYl8SP4ZyMYEY3MLUudnoigfGkRDYpfNOIXQ5GCQW35gNo5LuKVNcL3DPDiW6hbJtgzKx_a05T8ZossmJNEUwtQ3FX3zn6Sjr274IzjVhNQ6g3EjfL4l6LXZoHEf7iVzPA6J4oVUnTnpdAERnKfvUO2S" />
+            <div class="absolute bottom-0 left-0 right-0 p-5 z-20 text-white">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="inline-block px-2 py-1 mb-2 text-xs font-bold bg-orange-500 text-white rounded">Top Rated</span>
+                        <h3 class="text-xl font-bold mb-1">Pepperoni Feast</h3>
+                        <p class="text-gray-300 text-sm line-clamp-1">Mozzarella, pepperoni, oregano.</p>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-lg text-sm font-bold text-primary">$15.50</span>
+                        <button class="mt-2 bg-white text-primary p-2 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                            <span class="material-icons text-sm block">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex-none w-[85%] sm:w-[400px] lg:w-1/3 group relative rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <img alt="Healthy Green Salad Bowl" class="w-full h-64 sm:h-72 object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Healthy Green Salad Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwLAsYw7x7RBo90rQEnXO7zYxFHgayJzfdhWNvY_BOH_r52oLLNMqQe2UYcyVCxk46tSTGQi1Q5AMBrCHXa1tlLQEptC1oi4n6ycPJ56OqRNZkm-f7-O7Aof5wxFZ2V9NltxaGg0RDIOUrcrAbD7UMFD2kK2b_FsqQxnqIX6dOs73AvhTCk_A2Lbq29S03qqVupzsSlWu1409wUEKLb83gpCNIacp75meOvm3q6A56RiODH7N6UPLKwLW0bNysSOOg9KKV58-CwC3a" />
+            <div class="absolute bottom-0 left-0 right-0 p-5 z-20 text-white">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="inline-block px-2 py-1 mb-2 text-xs font-bold bg-green-500 text-white rounded">Healthy</span>
+                        <h3 class="text-xl font-bold mb-1">Superfood Bowl</h3>
+                        <p class="text-gray-300 text-sm line-clamp-1">Quinoa, avocado, kale, seeds.</p>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-lg text-sm font-bold text-primary">$10.00</span>
+                        <button class="mt-2 bg-white text-primary p-2 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                            <span class="material-icons text-sm block">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+<!--Favorites end-->
+ 
+<!--categories start-->
+<section> 
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Kategorilere Göz At</h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Birbirinden özel seçeneklerimizi inceleyin.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        @foreach (var category in Model.Categories)
+        {
+            <a class="group block bg-white dark:bg-[#2a1a1a] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 dark:border-white/5" asp-controller="RedQr" asp-action="SubCategories" asp-route-categoryId="@category.CategoryId">
+                <div class="aspect-[4/3] overflow-hidden relative">
+                    <img @*  alt="Juicy beef burger close up" *@ class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" @* data-alt="Juicy beef burger close up" *@ src="@HttpServiceConfig._baseUrl@category.PhotoPath" />
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
+                </div>
+                <div class="p-4 text-center">
+                    <h3 class="font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">@category.Description</h3>
+                    @* <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">12 Items</p> *@
+                </div>
+            </a>
+
+        }
+       
+    </div>
+</section> 
+<!--Favorites end-->

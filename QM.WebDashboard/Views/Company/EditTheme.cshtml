@@ -1,0 +1,28 @@
+﻿@using QM.Models
+@model Theme
+
+
+<form method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Tema</label>
+        <div asp-validation-summary="ModelOnly"
+             class="alert alert-danger text-start">
+        </div>
+        <input hidden asp-for="ThemeId"/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Sub Domain Adı</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+
+
+    <button type="submit" class="btn btn-primary">
+        Kaydet
+    </button>
+</form>
+

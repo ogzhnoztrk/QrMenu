@@ -1,0 +1,90 @@
+﻿@using QM.Core.Models
+@using QM.Models
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model SubCategoryDto
+<div class="card">
+    <div class="card-header">
+        <h5>Alt Kategori Ekle</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-12">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger text-start">
+                    </div>
+                    <input asp-for="SubCategoryId" hidden required>
+                    <input asp-for="CategoryId" hidden required>
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="form-label" for="subCategoryName">Alt Kategori Açıklama</label>
+                    <input type="text" class="form-control" asp-for="Description" id="subCategoryName" placeholder="Alt Kategori Açıklama" required>
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="form-label" for="displayOrder">Sıra Numarası</label>
+                    <input type="number"
+                           class="form-control"
+                           asp-for="DisplayOrder"
+                           id="displayOrder"
+                           placeholder="Örn: 1">
+
+                    <div class="form-text">
+                        0 girilirse liste sonuna otomatik eklenir.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block">Fotoğraf</label>
+
+                    <div class="row align-items-start">
+
+                        <!-- Sol: File Input -->
+                        <div class="col-md-6">
+                            <input asp-for="photo"
+                                   type="file"
+                                   class="form-control"
+                                   accept="image/jpeg,image/png" />
+                        </div>
+                        <input hidden asp-for="PhotoPath" />
+
+                        <!-- Sağ: Preview -->
+                        <div class="col-md-6 mt-3 mt-md-0 text-md-start text-center">
+                            <img id="previewImage"
+                                 src="@HttpServiceConfig._baseUrl@Model.PhotoPath"
+                                 alt="Önizleme"
+                                 class="img-fluid rounded"
+                                 style="max-height:200px;" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </form>
+    </div>
+</div>
+@section Scripts {
+
+    <script>
+        document.getElementById("photo").addEventListener("change", function (event) {
+
+            const file = event.target.files[0];
+            const preview = document.getElementById("previewImage");
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+}

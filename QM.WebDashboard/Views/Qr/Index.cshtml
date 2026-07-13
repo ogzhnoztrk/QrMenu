@@ -1,0 +1,67 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "QR Oluştur";
+}
+
+<div class="container mt-5">
+    <h3>QR Code Oluştur</h3>
+
+    <div class="mb-3">
+        <label class="form-label">URL Girin</label>
+        <input type="text" id="qrUrl" class="form-control" />
+    </div>
+
+    <button id="btnGenerate" class="btn btn-primary">
+        Oluştur
+    </button>
+
+    <hr />
+
+    <div id="qrResult" class="text-center d-none">
+        <h5>QR Önizleme</h5>
+        <img id="qrImage" class="img-fluid mb-3" />
+        <br />
+        <button id="btnDownload" class="btn btn-success">
+            PDF İndir
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentBase64 = "";
+
+        $("#btnGenerate").click(function () {
+            let url = $("#qrUrl").val();
+
+            if (!url) {
+                alert("URL giriniz");
+                return;
+            }
+
+            $.post("/Qr/Generate", { url: url }, function (res) {
+
+                currentBase64 = res.image;
+
+                $("#qrImage").attr("src", "data:image/png;base64," + res.image);
+                $("#qrResult").removeClass("d-none");
+
+            });
+        });
+
+        $("#btnDownload").click(function () {
+
+            if (!currentBase64) return;
+
+            const form = $('<form method="post" action="/Qr/DownloadPdf"></form>');
+            form.append('<input type="hidden" name="base64" value="' + currentBase64 + '" />');
+            $("body").append(form);
+            form.submit();
+            form.remove();
+        });
+    </script>
+}

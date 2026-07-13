@@ -1,0 +1,87 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Böyle Bir Site Bulunamadı | 404 Hata</title>
+    <!-- Tailwind CSS v3 CDN with plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts for professional typography -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <style data-purpose="base-typography">
+        body {
+          font-family: 'Inter', sans-serif;
+        }
+    </style>
+    <style data-purpose="layout-styles">
+        /* Subtle background pattern for visual interest without distraction */
+        .bg-pattern {
+          background-color: #f8fafc;
+          background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+          background-size: 24px 24px;
+        }
+
+        /* Animation for the illustration to make it feel "friendly" */
+        @@keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+          100% { transform: translateY(0px); }
+        }
+        .float-animation {
+          animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex items-center justify-center p-4">
+    <!-- BEGIN: ErrorContainer -->
+    <main class="max-w-2xl w-full text-center space-y-8 py-12 px-6 bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl border border-slate-100" data-purpose="error-page-container">
+        <!-- BEGIN: IllustrationSection -->
+        <div class="flex justify-center" data-purpose="illustration-wrapper">
+            <!-- Abstract graphic representing a missing page using SVG for sharpness -->
+            <svg class="w-64 h-64 md:w-80 md:h-80 float-animation" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect fill="#e2e8f0" height="140" rx="10" width="120" x="40" y="30"></rect>
+                <path d="M40 60 H160" stroke="#cbd5e1" stroke-width="2"></path>
+                <circle cx="100" cy="100" fill="#3b82f6" opacity="0.1" r="30"></circle>
+                <path d="M85 85 L115 115 M115 85 L85 115" stroke="#3b82f6" stroke-linecap="round" stroke-width="8"></path>
+                <rect fill="#cbd5e1" height="4" rx="2" width="80" x="60" y="145"></rect>
+                <rect fill="#cbd5e1" height="4" rx="2" width="50" x="60" y="155"></rect>
+            </svg>
+        </div>
+        <!-- END: IllustrationSection -->
+        <!-- BEGIN: TextContent -->
+        <div class="space-y-4" data-purpose="message-block">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">
+                Böyle Bir Site Bulunamadı
+            </h1>
+            <p class="text-slate-600 text-lg max-w-md mx-auto">
+                Aradığınız sayfa taşınmış veya silinmiş olabilir. Lütfen adresi kontrol edin veya aramayı deneyin.
+            </p>
+        </div>
+        <!-- END: TextContent -->
+       
+        <!-- BEGIN: NavigationActions -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4" data-purpose="action-buttons">
+            <a class="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0" href="https://www.qr-cepte.com">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                Ana Sayfaya Dön
+            </a>
+            
+        </div>
+        <!-- END: NavigationActions -->
+        <!-- BEGIN: FooterInfo -->
+        <footer class="pt-12 text-slate-400 text-sm" data-purpose="footer-status-code">
+            <p>Hata Kodu: 404 | Sayfa Bulunamadı</p>
+        </footer>
+        <!-- END: FooterInfo -->
+    </main>
+    <!-- END: ErrorContainer -->
+</body>
+</html>

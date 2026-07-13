@@ -1,0 +1,183 @@
+﻿@using QM.Core.Models
+@using QM.Core.Services
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+	ViewData["Title"] = "Kategoriler";
+}
+
+<div class="row mb-3">
+	<div class="col-md-6">
+		<h4>Kategoriler</h4>
+	</div>
+	<div class="col-md-6 text-end">
+		<a href="@Url.Action("add", "category")"
+		   class="btn btn-primary">
+			<i class="feather icon-plus"></i> Kategori Ekle
+		</a>
+	</div>
+</div>
+
+<table id="categoryTable"
+	   class="table table-striped table-bordered w-100 nowrap">
+	<thead>
+		<tr>
+			<th>Kategori Id</th>
+			<th>Kategori IMG</th>
+			<th>Kategori Adı</th>
+			<th>Sıra No</th>
+			<th>İşlemler</th>
+		</tr>
+	</thead>
+</table>
+
+<!-- 1️⃣ jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- 2️⃣ DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+<!-- 3️⃣ DataTables CSS -->
+<link rel="stylesheet"
+	  href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<link rel="stylesheet"
+	  href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+
+
+<script>
+		let table;
+	$(document).ready(function () {
+		loadTable();
+	});
+
+	function loadTable()
+	{
+	table = $('#categoryTable').DataTable({
+		// processing: true,
+		responsive: {
+			details: {
+				type: 'column',
+				target: 'tr'
+			}
+		},
+		ajax: {
+			url: '@Url.Action("GetCategories", "Category")',
+			type: 'GET',
+			dataSrc: function (json) {
+				debugger;
+				return json;
+			}
+		},
+		columns: [
+			{ data: 'categoryId', visible: false, searchable: false },
+			{
+			data: 'photoPath',
+			title: 'Ürün Img',
+			orderable: false,
+			searchable: false,
+			render: function (data) {
+				if (!data) {
+					return '<span class="text-muted">Resim Yok</span>';
+				}
+
+					return `<img src="@HttpServiceConfig._baseUrl${data}"
+					alt="Ürün"
+					style="width:60px;height:60px;object-fit:cover;border-radius:6px;" />`;
+			}
+		},
+			{ data: 'description', title: 'Kategori Adı' },
+			{ data: 'displayOrder', title: 'Sıra NO' },
+			{
+				data: 'categoryId',
+				orderable: false,
+				className: 'all', // mobilde her zaman görünsün
+				render: function (data) {
+					return `
+						<div class="d-flex gap-1 flex-wrap">
+							<a href="/Category/Edit?categoryId=${data}" class="btn btn-sm btn-warning">
+								<i class="feather icon-edit"></i> Güncelle
+							</a>
+							<a href="/Category/SubCategories?categoryId=${data}" class="btn btn-sm btn-success">
+								<i class="feather icon-plus"></i> Alt Kategori Ekle
+							</a>
+							 <a class="btn btn-sm btn-danger btn-delete"
+								  data-id="${data}">
+							   <i class="feather icon-trash"></i> Sil
+							   </a>
+						</div>
+					`;
+				}
+			}
+		],
+		language: {
+			url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json'
+		}
+	});
+
+	}
+
+	document.addEventListener("click", function (e) {
+
+		const button = e.target.closest(".btn-delete");
+		if (!button) return;
+
+		e.preventDefault();
+
+		const id = button.getAttribute("data-id");
+
+		Swal.fire({
+			title: "Emin misiniz?",
+			text: "Bu kayıt kalıcı olarak silinecek!",
+			icon: "warning",
+			showCancelButton: true,
+			confirmButtonText: "Evet, sil",
+			cancelButtonText: "Vazgeç",
+			confirmButtonColor: "#d33"
+		}).then((result) => {
+
+			if (result.isConfirmed) {
+
+				$.ajax({
+					url: '@Url.Action("DeleteCategory", "Category")',
+					type: 'DELETE', // veya DELETE
+					data: { categoryId: id },
+					success: function (response) {
+						table.ajax.reload(null, false);
+						Swal.fire({
+							title: "Silindi!",
+							text: "Kayıt başarıyla silindi.",
+							icon: "success",
+							timer: 1500,
+							showConfirmButton: false
+						});
+
+						
+
+					},
+					error: function () {
+						Swal.fire("Hata!", "Silme işlemi başarısız.", "error");
+					}
+				});
+
+			}
+		});
+
+	});
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+

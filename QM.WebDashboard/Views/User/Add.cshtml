@@ -1,0 +1,154 @@
+﻿@model UserInsertDto
+@using QM.Models
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .select2-container {
+        width: 100% !important;
+    }
+</style>
+
+<div class="container-fluid px-2 px-md-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header text-center text-md-start">
+                    <h5 class="mb-0">Kullanıcı Ekle</h5>
+                </div>
+
+                <div class="card-body">
+                    <form method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger text-start">
+                        </div>
+
+                        <div class="row">
+                            <!-- Ad -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Ad</label>
+                                <input asp-for="User.Name"
+                                       class="form-control"
+                                       required />
+                            </div>
+
+                            <!-- Soyad -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Soyad</label>
+                                <input asp-for="User.Surname"
+                                       class="form-control"
+                                       required />
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input asp-for="User.Email"
+                                       type="email"
+                                       class="form-control"
+                                       required />
+                            </div>
+
+                            <!-- Kullanıcı Adı -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Kullanıcı Adı</label>
+                                <input asp-for="User.UserName"
+                                       class="form-control"
+                                       required />
+                            </div>
+
+                            <!-- Şifre -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Şifre</label>
+                                <input asp-for="User.Password"
+                                       type="password"
+                                       class="form-control"
+                                       required />
+                            </div>
+
+                            <!-- Şifre Tekrar -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Şifre Tekrar</label>
+                                <input asp-for="User.PasswordConfirm"
+                                       type="password"
+                                       class="form-control"
+                                       required /> 
+                                <span asp-validation-for="User.PasswordConfirm"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Firma -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Firma</label>
+                                <select asp-for="User.CompanyId"
+                                        class="form-control select2"
+                                        required>
+                                    <option value="">Firma Seçiniz</option>
+                                    @foreach (var company in Model.Companies)
+                                    {
+                                        <option value="@company.CompanyId">
+                                            @company.Name 
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Rol -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label">Rol</label>
+                                <select asp-for="RoleId"
+                                        class="form-control select2"
+                                        required>
+                                    <option value="">Rol Seçiniz</option>
+                                    @foreach (var role in Model.Roles)
+                                    {
+                                        <option value="@role.RoleId">
+                                            @role.Name
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid d-md-flex justify-content-md-end mt-3">
+                            <button type="submit"
+                                    class="btn btn-primary px-5">
+                                Kaydet
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.select2').select2({
+            placeholder: "Seçim yapınız",
+            allowClear: true,
+            width: 'resolve'
+        });
+    });
+     const pwd = document.getElementById("User_Password");
+    const pwdConfirm = document.getElementById("User_PasswordConfirm");
+
+    function checkPasswordMatch() {
+        if (pwdConfirm.value === "") return;
+
+        if (pwd.value !== pwdConfirm.value) {
+            pwdConfirm.setCustomValidity("Şifreler uyuşmuyor");
+        } else {
+            pwdConfirm.setCustomValidity("");
+        }
+    }
+
+    pwd.addEventListener("input", checkPasswordMatch);
+    pwdConfirm.addEventListener("input", checkPasswordMatch);
+</script>

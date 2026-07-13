@@ -1,0 +1,125 @@
+﻿@using QM.Core.Models
+@using QM.Models
+@model CompanyProfileUpsertDto
+
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h4 class="mb-4 text-center fw-bold">Firma Profil Ayarları</h4>
+
+                    <form  method="post" enctype="multipart/form-data">
+
+                        <!-- Hidden Guid Alanları -->
+                        <input asp-for="CompanyProfileId" type="hidden" />
+                        <input asp-for="CompanyId" type="hidden" />
+
+                        <div class="mb-4">
+                            <label asp-for="About" class="form-label fw-semibold">
+                                Hakkımızda
+                            </label>
+
+                            <textarea asp-for="About"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Firmanız hakkında kısa bir açıklama yazın...">
+                             </textarea>
+
+                            <span asp-validation-for="About" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Instagram -->
+                        <div class="mb-3">
+                            <label asp-for="InstagramUrl" class="form-label fw-semibold"></label>
+                            <input asp-for="InstagramUrl" class="form-control" placeholder="https://instagram.com/..." />
+                            <span asp-validation-for="InstagramUrl" class="text-danger small"></span>
+                        </div>
+
+                        <!-- X -->
+                        <div class="mb-3">
+                            <label asp-for="XUrl" class="form-label fw-semibold"></label>
+                            <input asp-for="XUrl" class="form-control" placeholder="https://x.com/..." />
+                            <span asp-validation-for="XUrl" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Youtube -->
+                        <div class="mb-3">
+                            <label asp-for="YoutubeUrl" class="form-label fw-semibold"></label>
+                            <input asp-for="YoutubeUrl" class="form-control" placeholder="https://youtube.com/..." />
+                            <span asp-validation-for="YoutubeUrl" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Konum -->
+                        <div class="mb-3">
+                            <label asp-for="Location" class="form-label fw-semibold">Konum (Enlem, Boylam)</label>
+                            <input asp-for="Location" class="form-control" placeholder="40.1826, 29.0665" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Logo -->
+                        <div class="mb-4">
+                            <label asp-for="Logo" class="form-label fw-semibold"></label>
+
+                            <input asp-for="Logo"
+                                   type="file"
+                                   class="form-control"
+                                   accept="image/*" />
+
+                            <div class="form-text">
+                                Dosya seçmezseniz mevcut logo korunacaktır.
+                            </div>
+
+                            <span asp-validation-for="Logo" class="text-danger small"></span>
+                        </div>
+                        <div class="text-center">
+                            <img id="previewImage"
+                                 src="@HttpServiceConfig._baseUrl@Model.LogoPath"
+                                 alt="Önizleme"
+                                 class="img-fluid rounded"
+                                 style="max-height:200px;@(Model.LogoPath ?? "display:none")" />
+                        </div>
+                            
+                        <br />
+                        <!-- Buton -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark rounded-3 py-2 fw-semibold">
+                                Kaydet
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <script>
+        document.getElementById("Logo").addEventListener("change", function (event) {
+
+            const file = event.target.files[0];
+            const preview = document.getElementById("previewImage");
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "inline-block";
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+}

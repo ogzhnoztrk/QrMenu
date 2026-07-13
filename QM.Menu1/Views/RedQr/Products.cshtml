@@ -1,0 +1,169 @@
+﻿@using QM.Core.Models
+@using QM.Menu1.Models.VMs
+@model ProductsVm
+@{
+    ViewData["Title"] = "Products";
+    Layout = "~/Views/Redqr/_RedqrLayout.cshtml";
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<style>
+    :root {
+        --bs-primary: #e61919;
+        --bs-primary-rgb: 230, 25, 25;
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="mb-8 rounded-2xl overflow-hidden relative h-48 sm:h-64 group shadow-lg">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent z-10 flex flex-col justify-center p-8">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">@Model.Products.First().CategorySub.Description</h2>
+    </div>
+    <img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="@HttpServiceConfig._baseUrl@Model.Products.First().CategorySub.PhotoPath">
+</div>
+
+@* <div class="flex items-center justify-between mb-6">
+    <h3 class="text-lg text-sm font-bold text-gray-900 dark:text-white">@Model.Products.First().CategorySub.Description</h3>
+     <span class="text-sm text-gray-500 dark:text-gray-400">8 Products</span> 
+</div> *@
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-sm group" onclick="window.history.back()">
+    <span class="material-icons-outlined">west</span>
+</button>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+     @foreach (var product in Model.Products)
+    {
+        <article class="group relative flex bg-surface-light dark:bg-surface-dark
+                   rounded-xl shadow-sm hover:shadow-md border border-gray-100
+                   dark:border-primary/10 transition-all duration-300
+                   overflow-hidden h-40">
+
+            <!-- Image Container -->
+            <div class="w-[35%] relative overflow-hidden">
+                <img class="absolute inset-0 w-full h-full object-cover
+                        group-hover:scale-110 transition-transform duration-500"
+                     src="@HttpServiceConfig._baseUrl@product.PhotoPath">
+            </div>
+
+            <!-- Content Container -->
+            <div class="w-[65%] p-4 flex flex-col justify-between h-full overflow-hidden">
+
+                <!-- Üst Alan -->
+                <div class="overflow-hidden">
+
+                    <h4 class="font-bold text-gray-900 dark:text-white text-sm
+                           leading-tight line-clamp-2 min-h-[2.5rem]
+                           group-hover:text-primary transition-colors">
+                        @product.Name
+                    </h4>
+
+                    <p class="text-xs text-gray-500 dark:text-gray-400
+                          line-clamp-2 leading-relaxed mt-1 min-h-[2.5rem]">
+                        @(product.Description ?? "")
+                    </p>
+
+                </div>
+
+                <!-- Alt Alan -->
+                <div class="flex items-center justify-between min-h-[40px]">
+
+                    <div>
+                        @if (product.DiscountRate > 0)
+                        {
+                            <span class="text-primary font-bold text-sm">
+                                @(product.Price - (product.Price * (product.DiscountRate / 100)))₺
+                                <del class="text-gray-400 text-xs ml-1">@product.Price₺</del>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-primary font-bold text-sm">
+                                @product.Price₺
+                            </span>
+                        }
+                    </div>
+
+                    <button class="w-8 h-8 flex items-center justify-center
+                               rounded-lg bg-gray-100 dark:bg-gray-800
+                               text-primary hover:bg-primary hover:text-white
+                               transition-colors shadow-sm active:scale-95"
+                            data-bs-toggle="modal"
+                            data-bs-target="#productModal"
+                            data-name="@product.Name"
+                            data-description="@product.Description"
+                            data-price="@product.Price"
+                            data-discount="@product.DiscountRate"
+                            data-photo="@HttpServiceConfig._baseUrl@product.PhotoPath">
+
+                        <span class="material-icons text-[20px]">add</span>
+                    </button>
+
+                </div>
+            </div>
+        </article>
+    }
+    <!--Modal-->
+    <div aria-hidden="true" aria-labelledby="modalName" class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content dark:bg-surface-dark border-0 overflow-hidden rounded-2xl">
+                <div class="modal-body p-0">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 p-0">
+                                <img alt="Product Image" class="w-100 h-100 object-cover min-h-[300px]" id="modalImage" />
+                            </div>
+                            <div class="col-md-6 p-6 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-4">
+                                        <h2 class="modal-title fs-4 fw-bold text-gray-900 dark:text-white" id="modalName"></h2>
+                                        <button aria-label="Close" class="btn-close dark:btn-close-white" data-bs-dismiss="modal" type="button"></button>
+                                    </div>
+                                    <p class="text-gray-600 dark:text-gray-400 mb-6" id="modalDescription"> </p>
+                                </div>
+                                <div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-700 pt-6">
+                                   @*  @if (product.DiscountRate > 0)
+                                    {
+                                        <span class="text-primary font-bold text-lg text-sm"></span>
+                                        <span class="fs-3 fw-bold text-primary">@(product.Price - (product.Price * (float.Parse(product.Price.ToString()) / 100)))₺&ensp; <del>@product.Price₺</del></span>
+
+                                    } *@
+                                    <span class="text-primary font-bold text-lg text-sm"></span>
+                                    <span class="fs-3 fw-bold text-primary " id="modalPrice"></span>
+                                    @* <button class="btn btn-primary px-4 py-2 rounded-lg font-bold" data-bs-dismiss="modal" style="background-color: #e61919; border-color: #e61919;" type="button">Add to Order</button> *@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+    var modal = document.getElementById('productModal');
+
+    modal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+
+        var name = button.getAttribute('data-name');
+        var description = button.getAttribute('data-description');
+        var price = parseFloat(button.getAttribute('data-price'));
+        var discount = parseFloat(button.getAttribute('data-discount'));
+        var photo = button.getAttribute('data-photo');
+
+        var finalPrice = price;
+
+        if (discount > 0) {
+            finalPrice = price - (price * discount / 100);
+            document.getElementById('modalPrice').innerHTML =
+                finalPrice.toFixed(2) + " ₺ <del class='text-muted fs-6'>" + price.toFixed(2) + " ₺</del>";
+        } else {
+            document.getElementById('modalPrice').innerText = price.toFixed(2) + " ₺";
+        }
+
+        document.getElementById('modalName').innerText = name;
+        document.getElementById('modalDescription').innerText = description ?? "";
+        document.getElementById('modalImage').src = photo;
+    });
+</script>

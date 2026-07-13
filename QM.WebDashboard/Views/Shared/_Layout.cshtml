@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ 	<script src="~/assets/plugins/jquery/js/jquery-4.0.0.min.js"></script>
+		 <script src="~/assets/plugins/data-tables/js/datatables-new.min.js"></script>
+	<link rel="stylesheet" href="~/assets/plugins/data-tables/css/datatables-new.min.css">
+   
+	<title>Qr Cepte</title>
+	<!-- HTML5 Shim and Respond.js IE11 support of HTML5 elements and media queries -->
+	<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+	<!--[if lt IE 11]>
+		<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+		<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+		<![endif]-->
+	<!-- Meta -->
+
+
+	<!-- Favicon icon -->
+	<link rel="icon" href="~/assets/images/favicon.svg" type="image/x-icon">
+	<!-- fontawesome icon -->
+	<link rel="stylesheet" href="~/assets/fonts/fontawesome/css/fontawesome-all.min.css">
+	<!-- animation css -->
+	<link rel="stylesheet" href="~/assets/plugins/animation/css/animate.min.css">
+
+	<!-- notification css -->
+	<link rel="stylesheet" href="~/assets/plugins/notification/css/notification.min.css">
+
+	<!-- vendor css -->
+	<link rel="stylesheet" href="~/assets/css/style.css">
+
+
+	<link rel="stylesheet" href="~/assets/plugins/sweetalert/css/sweetalert2.min.css">
+	<script src="~/assets/plugins/sweetalert/js/sweetalert.min.js"></script>
+
+
+</head>
+
+<body class=""> 
+	@if (User == null)
+	{
+		Context.Response.Redirect("/Auth/Login");
+	}
+	@if (TempData["Alert"] != null)
+	{
+		<script>
+			const alertData = @Html.Raw(TempData["Alert"]);
+
+			Swal.fire({
+
+				title: alertData.Title,
+				text: alertData.Text,
+				icon: alertData.Icon
+			});
+		</script>
+	}
+	<!-- [ navigation menu ] start -->
+	<nav class="pcoded-navbar menupos-fixed menu-dark menu-item-icon-style6 ">
+		<div class="navbar-wrapper ">
+			<div class="navbar-brand header-logo">
+				<a asp-action="Index" asp-controller="Home" class="b-brand">
+
+					<img src="~/assets/images/logo.svg" alt="logo" class="logo images">
+					@* <h3 class="nav-link pcoded-micon" style="color:#F5F5F5">&ensp; Qr Cepte</h3> *@
+					<img src="~/assets/images/logo-icon.svg" alt="logo" class="logo-thumb images">
+				</a>
+				<a class="mobile-menu" id="mobile-collapse" href="#!"><span></span></a>
+			</div>
+			<div class="navbar-content scroll-div" id="layout-sidenav">
+
+				<ul class="nav pcoded-inner-navbar sidenav-inner">
+					<li class="nav-item pcoded-menu-caption">
+						<label>Navigation</label>
+					</li>
+					@if (User!.IsInRole("admin"))
+					{
+						<li class="nav-item pcoded-hasmenu ">
+							<a href="#!" class="nav-link"><span class="pcoded-micon"><i class="feather icon-home"></i></span><span class="pcoded-mtext">Firma İşlemleri</span></a>
+							<ul class="pcoded-submenu">
+								<li class="nav-item">
+									<a asp-controller="Company" asp-action="Index" class="nav-link">
+										<span class="pcoded-micon">
+											<i class="feather icon-home"></i>
+										</span><span class="pcoded-mtext">Firmalar</span>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a asp-controller="Company" asp-action="CompanyThemes" class="nav-link">
+										<span class="pcoded-micon">
+											<i class="feather icon-globe"></i>
+										</span><span class="pcoded-mtext">Sub Domain/Tasarım</span>
+									</a>
+								</li>
+							</ul>
+						</li>
+	
+
+						<li class="nav-item">
+							<a asp-controller="user" asp-action="Index" class="nav-link">
+								<span class="pcoded-micon">
+									<i class="feather icon-user"></i>
+								</span><span class="pcoded-mtext">Kullanıcılar</span>
+							</a>
+						</li>
+
+					}
+					@if (User.IsInRole("company"))
+					{
+						<li class="nav-item">
+							<a asp-controller="Category" asp-action="Index" class="nav-link">
+								<span class="pcoded-micon">
+									<i class="feather icon-layers"></i>
+								</span><span class="pcoded-mtext">Kategoriler</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a asp-controller="Product" asp-action="Index" class="nav-link">
+								<span class="pcoded-micon">
+									<i class="feather icon-shopping-cart"></i>
+								</span><span class="pcoded-mtext">Ürünler</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a asp-controller="CompanyProfile" asp-action="Upsert" class="nav-link">
+								<span class="pcoded-micon">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-buildings" viewBox="0 0 16 16">
+										<path d="M14.763.075A.5.5 0 0 1 15 .5v15a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5V14h-1v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V10a.5.5 0 0 1 .342-.474L6 7.64V4.5a.5.5 0 0 1 .276-.447l8-4a.5.5 0 0 1 .487.022M6 8.694 1 10.36V15h5zM7 15h2v-1.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5V15h2V1.309l-7 3.5z" />
+										<path d="M2 11h1v1H2zm2 0h1v1H4zm-2 2h1v1H2zm2 0h1v1H4zm4-4h1v1H8zm2 0h1v1h-1zm-2 2h1v1H8zm2 0h1v1h-1zm2-2h1v1h-1zm0 2h1v1h-1zM8 7h1v1H8zm2 0h1v1h-1zm2 0h1v1h-1zM8 5h1v1H8zm2 0h1v1h-1zm2 0h1v1h-1zm0-2h1v1h-1z" />
+									</svg>
+								</span><span class="pcoded-mtext">Şirket Profilim</span>
+							</a>
+						</li>
+
+					}
+					
+	
+					<li class="nav-item">
+						<a asp-controller="Qr" asp-action="Index" class="nav-link">
+							<span class="pcoded-micon">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-qr-code" viewBox="0 0 16 16">
+									<path d="M2 2h2v2H2z" />
+									<path d="M6 0v6H0V0zM5 1H1v4h4zM4 12H2v2h2z" />
+									<path d="M6 10v6H0v-6zm-5 1v4h4v-4zm11-9h2v2h-2z" />
+									<path d="M10 0v6h6V0zm5 1v4h-4V1zM8 1V0h1v2H8v2H7V1zm0 5V4h1v2zM6 8V7h1V6h1v2h1V7h5v1h-4v1H7V8zm0 0v1H2V8H1v1H0V7h3v1zm10 1h-1V7h1zm-1 0h-1v2h2v-1h-1zm-4 0h2v1h-1v1h-1zm2 3v-1h-1v1h-1v1H9v1h3v-2zm0 0h3v1h-2v1h-1zm-4-1v1h1v-2H7v1z" />
+									<path d="M7 12h1v3h4v1H7zm9 2v2h-3v-1h2v-1z" />
+								</svg>
+							</span><span class="pcoded-mtext">Qr Oluştur</span>
+						</a>
+					</li>
+	
+					</ul>
+
+
+
+			</div>
+
+		</div>
+	</nav>
+	<!-- [ navigation menu ] end -->
+	<!-- [ Header ] start -->
+	<header class="navbar pcoded-header navbar-expand-lg navbar-light headerpos-fixed">
+
+		<div class="m-header">
+			<a class="mobile-menu" id="mobile-collapse1" href="#!"><span></span></a>
+			<a asp-action="Index" asp-controller="Home" class="b-brand">
+
+				<img src="~/assets/images/logo.svg" alt="" class="logo images">
+				<img src="~/assets/images/logo-icon.svg" alt="" class="logo-thumb images">
+			</a>
+		</div>
+		
+		<a class="mobile-menu" id="mobile-header" href="#!">
+			<i class="feather icon-more-horizontal"></i>
+		</a>
+		<div class="collapse navbar-collapse">
+			<a href="#!" class="mob-toggler"></a>
+			<ul class="navbar-nav me-auto">
+				<li class="nav-item">
+					<div class="main-search open">
+						<div class="input-group">
+							<input type="text" id="m-search" class="form-control" placeholder="Search . . .">
+							<a href="#!" class="input-group-append search-close">
+								<i class="feather icon-x input-group-text"></i>
+							</a>
+							<span class="ms-1 input-group-append search-btn btn btn-primary">
+								<i class="feather icon-search input-group-text"></i>
+							</span>
+						</div>
+					</div>
+				</li>
+			</ul>
+			<ul class="navbar-nav ml-auto">
+			
+				
+				<li>
+					<div class="dropdown drp-user">
+						<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
+							<i class="icon feather icon-settings"></i>
+						</a>
+						<div class="dropdown-menu @* dropdown-menu-end *@ profile-notification">
+							<div class="pro-head">
+								@* <img src="~/assets/images/user/user.png" class="img-radius"
+									 alt="User-Profile-Image">
+								<span>
+									<span class="text-muted">Free Trial</span>
+									<span class="h6">doe@company.com</span>
+								</span> *@
+							</div>
+							<ul class="pro-body">
+								
+								<li>
+									<a asp-action="Logout" asp-controller="Account" class="dropdown-item">
+										<i class="feather icon-power text-danger"></i> Logout
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+
+	</header>
+	<!-- [ Header ] end -->
+	<!-- [ Main Content ] start -->
+	<div class="pcoded-main-container">
+		<div class="pcoded-wrapper">
+			<div class="pcoded-content">
+				<div class="pcoded-inner-content">
+					<div class="main-body">
+						<div class="page-wrapper">
+							@RenderBody()
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- [ Main Content ] end -->
+	<!-- Warning Section start -->
+	<!-- Older IE warning message -->
+	<!--[if lt IE 11]>
+			<div class="ie-warning">
+				<h1>Warning!!</h1>
+				<p>You are using an outdated version of Internet Explorer, please upgrade
+				   <br/>to any of the following web browsers to access this website.
+				</p>
+				<div class="iew-container">
+					<ul class="iew-download">
+						<li>
+							<a href="http://www.google.com/chrome/">
+								<img src="~/assets/images/browser/chrome.png" alt="Chrome">
+								<div>Chrome</div>
+							</a>
+						</li>
+						<li>
+							<a href="https://www.mozilla.org/en-US/firefox/new/">
+								<img src="~/assets/images/browser/firefox.png" alt="Firefox">
+								<div>Firefox</div>
+							</a>
+						</li>
+						<li>
+							<a href="http://www.opera.com">
+								<img src="~/assets/images/browser/opera.png" alt="Opera">
+								<div>Opera</div>
+							</a>
+						</li>
+						<li>
+							<a href="https://www.apple.com/safari/">
+								<img src="~/assets/images/browser/safari.png" alt="Safari">
+								<div>Safari</div>
+							</a>
+						</li>
+						<li>
+							<a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">
+								<img src="~/assets/images/browser/ie.png" alt="">
+								<div>IE (11 & above)</div>  
+							</a>
+						</li>
+					</ul> 
+				</div>
+				<p>Sorry for the inconvenience!</p>
+			</div>
+		<![endif]-->
+	<!-- Warning Section Ends -->
+	<!-- Required Js --> 
+	<script src="~/assets/plugins/bootstrap/js/popper.min.js"></script>
+	<script src="~/assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<script src="~/assets/js/pcoded.min.js"></script>
+	@* <script src="~/assets/js/menu-setting.js"></script> *@
+
+	<!-- am chart js -->
+	<script src="~/assets/plugins/chart-am4/js/core.js"></script>
+	<script src="~/assets/plugins/chart-am4/js/charts.js"></script>
+	<script src="~/assets/plugins/chart-am4/js/animated.js"></script>
+	<script src="~/assets/plugins/chart-am4/js/maps.js"></script>
+	<script src="~/assets/plugins/chart-am4/js/worldLow.js"></script>
+	<script src="~/assets/plugins/chart-am4/js/continentsLow.js"></script>
+
+
+	<!-- dashboard-custom js -->
+	<script src="~/assets/js/pages/dashboard-analytics.js"></script>
+	@RenderSection("Scripts", required: false)
+
+
+
+</body>
+
+</html>

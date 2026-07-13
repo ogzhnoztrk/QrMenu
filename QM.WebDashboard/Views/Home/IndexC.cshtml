@@ -1,0 +1,152 @@
+﻿@using static QM.WebDashboard.Models.VMs
+@model CustomerHomeVm
+<div class="container py-4">
+
+	<!-- KPI Kartları -->
+	<div class="row g-3 mb-4">
+
+		<div class="col-6 col-md-4">
+			<div class="card shadow-sm border-0 rounded-4 p-3 h-100">
+
+				<div class="d-flex flex-column justify-content-between h-100">
+
+					<!-- Sol Üst Başlık -->
+					<h6 class="text-muted mb-3">Kategori</h6>
+
+					<!-- Alt Alan -->
+					<div class="d-flex justify-content-between align-items-end">
+
+						<!-- Sol Alt Icon -->
+						<div class="fs-3 text-dark">
+							<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-tag-fill" viewBox="0 0 16 16">
+								<path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+							</svg>
+						</div>
+
+						<!-- Sağ Alt Sayı -->
+						<h3 class="fw-bold mb-0">@Model.CategoryCount</h3>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+
+		<div class="col-6 col-md-4">
+			<div class="card shadow-sm border-0 rounded-4 p-3 h-100">
+
+				<div class="d-flex flex-column justify-content-between h-100">
+
+					<!-- Sol Üst Başlık -->
+					<h6 class="text-muted mb-3">Alt Kategori</h6>
+
+					<!-- Alt Alan -->
+					<div class="d-flex justify-content-between align-items-end">
+
+						<!-- Sol Alt Icon -->
+						<div class="fs-3 text-dark">
+							<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-tags-fill" viewBox="0 0 16 16">
+								<path d="M2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586zm3.5 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" />
+								<path d="M1.293 7.793A1 1 0 0 1 1 7.086V2a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l.043-.043z" />
+							</svg>
+						</div>
+
+						<!-- Sağ Alt Sayı -->
+						<h3 class="fw-bold mb-0">@Model.SubCategoryCount</h3>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+
+		<div class="col-6 col-md-4">
+			<div class="card shadow-sm border-0 rounded-4 p-3 h-100">
+
+				<div class="d-flex flex-column justify-content-between h-100">
+
+					<!-- Sol Üst Başlık -->
+					<h6 class="text-muted mb-3">Toplam Ürün</h6>
+
+					<!-- Alt Alan -->
+					<div class="d-flex justify-content-between align-items-end">
+
+						<!-- Sol Alt Icon -->
+						<div class="fs-3 text-dark">
+							<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-box-seam-fill" viewBox="0 0 16 16">
+								<path fill-rule="evenodd" d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
+							</svg>
+						</div>
+
+						<!-- Sağ Alt Sayı -->
+						<h3 class="fw-bold mb-0">@Model.ProductCount</h3>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+
+	</div>
+
+	<div class="row g-4">
+
+		<!-- QR Alanı -->
+		<div class="col-12 col-lg-8">
+			<div class="card shadow-sm border-0 rounded-4 p-4 text-center h-100">
+				<h6 class="fw-semibold mb-3">QR Kodunuz</h6>
+
+				<img src="data:image/png;base64,@Model.ImageBase64"
+					 class="img-fluid mb-3"
+					 style="max-height:800px;" />
+
+				@* <div class="d-grid gap-2">
+					<button class="btn btn-dark btn-sm">QR İndir</button>
+					<button class="btn btn-outline-dark btn-sm">Yazdır</button>
+				</div> *@
+			</div>
+		</div>
+		
+		<div class="col-12 col-lg-4" style="max-height: 400px;>
+
+			<!-- Hızlı İşlemler -->
+			<div class="card shadow-sm border-0 rounded-4 p-4 h-100">
+				<h6 class="fw-semibold mb-3">Hızlı İşlemler</h6>
+
+				<div class="row g-3">
+
+					<div class="col-6 col-lg-12">
+						<a class="btn btn-outline-dark w-100" asp-controller="Product" asp-action="add">
+							Ürün Ekle
+						</a>
+					</div>
+
+					<div class="col-6 col-lg-12">
+						<a class="btn btn-outline-dark w-100" asp-controller="Category" asp-action="add">
+							Kategori Ekle
+						</a> 
+					</div>
+
+					@* <div class="col-6 col-lg-12">
+						<a class="btn btn-outline-dark w-100" asp-controller="Category" asp-action="AddSubCategory">
+							Alt Kategori Düzenle
+						</a>
+					</div> *@
+
+					@* <div class="col-6 col-lg-12">
+						<button class="btn btn-outline-dark w-100" asp-controller="">
+							Profil Güncelle
+						</button>
+					</div>
+ *@
+				</div>
+			</div>
+		</div>
+
+	</div>
+	
+</div>
+

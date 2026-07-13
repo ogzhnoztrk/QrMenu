@@ -1,0 +1,89 @@
+﻿@using QM.Models.VMs
+@{
+	Layout = null;
+
+
+	
+}
+
+@model LoginVm
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<script src="~/assets/plugins/jquery/js/jquery-4.0.0.min.js"></script>
+	<script src="~/assets/plugins/data-tables/js/datatables-new.min.js"></script>
+	<link rel="stylesheet" href="~/assets/plugins/data-tables/css/datatables-new.min.css">
+
+	<title>Qr Cepte</title>
+	<!-- HTML5 Shim and Respond.js IE11 support of HTML5 elements and media queries -->
+	<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+	<!--[if lt IE 11]>
+		<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+		<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+		<![endif]-->
+	<!-- Meta -->
+	<!-- Favicon icon -->
+	<link rel="icon" href="~/assets/images/favicon.svg" type="image/x-icon">
+	<!-- fontawesome icon -->
+	<link rel="stylesheet" href="~/assets/fonts/fontawesome/css/fontawesome-all.min.css">
+	<!-- animation css -->
+	<link rel="stylesheet" href="~/assets/plugins/animation/css/animate.min.css">
+
+	<!-- notification css -->
+	<link rel="stylesheet" href="~/assets/plugins/notification/css/notification.min.css">
+
+	<!-- vendor css -->
+	<link rel="stylesheet" href="~/assets/css/style.css">
+
+
+	<link rel="stylesheet" href="~/assets/plugins/sweetalert/css/sweetalert2.min.css">
+	<script src="~/assets/plugins/sweetalert/js/sweetalert.min.js"></script>
+
+
+</head>
+<body>
+	<div class="auth-wrapper">
+		<!-- [ profile-settings ] start -->
+		<div class="auth-content">
+			<div class="auth-bg">
+				<span class="r"></span>
+				<span class="r s"></span>
+				<span class="r s"></span>
+				<span class="r"></span>
+			</div>
+			<div class="card">
+				<div class="card-body text-center">
+					<h5 class="mb-4">Panel Giriş</h5>
+					<form method="post" asp-action="LoginPost">
+						<div asp-validation-summary="ModelOnly" class="alert alert-danger text-start"> 
+
+						</div>						
+						<div class="form-group mb-2 text-start">
+							<label class="form-label">Kullanıcı Adı</label>
+							<input asp-for="UserName" type="text" class="form-control" placeholder="Kullanıcı Adi Giriniz">
+						</div>
+						<div class="form-group mb-3 text-start">
+							<label class="form-label">Şifre</label>
+							<input asp-for="Password" type="password" class="form-control" placeholder="Şifre Giriniz">
+						</div>
+
+						<button type="submit" class="btn btn-primary mb-4">Giriş Yap</button>
+					</form>
+
+				</div>
+			</div>
+		</div>
+		<!-- [ profile-settings ] end -->
+	</div>
+
+	<!-- Required Js -->
+	<script src="~/assets/js/vendor-all.min.js"></script>
+	<script src="~/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+	
+
+
+</body>
+
+</html>
